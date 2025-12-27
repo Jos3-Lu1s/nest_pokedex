@@ -11,19 +11,27 @@
 npm install
 ```
 
-3. Tener Nest CLI Instalado
+1. Tener Nest CLI Instalado
 
 ```bash
 npm i -g @nestjs/cli
 ```
 
-4. Levantar la base de datos
+1. Levantar la base de datos
 
 ```bash
 docker-compose up -d
 ```
 
-5. Restaurar base de datos
+1. Clonar .env.template, renombrar a .env y llenar las variables de entorno
+
+2. Ejecutar con
+
+```bash
+npm run start:dev
+```
+
+1. Restaurar base de datos
 
 ```bash
 http://localhost:3000/api/v2/seed
@@ -33,3 +41,12 @@ http://localhost:3000/api/v2/seed
 
 - MongoDB
 - Nest
+
+## Production Build
+
+1. Crear el .env.prod y llenar las variables
+2. Crear la nueva imagen
+
+```bash
+docker-compose -f docker-compose.prod.yaml --env-file .env.prod up --build
+```
